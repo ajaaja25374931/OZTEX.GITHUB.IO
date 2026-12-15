@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오즈텍스 홍보 웹사이트</title>
+<meta name="claude:search" content="스마트 텍스타일 기업의 한국어 홍보 웹사이트로, 회사 소개와 연혁, 섬유·소재 기술과 제품화 기술, 재활 웨어러블과 가중 보온 침구 제품, 연락처와 문의 양식을 담았습니다. 방문자는 기술 항목을 골라 상세 내용을 보고, 제품을 분야별로 걸러 사양을 확인하며 문의 메일을 작성합니다. 흰 바탕과 짙은 남색 띠, 파란 브랜드색과 빨간 포인트, 센서 커프와 장갑을 낀 팔 일러스트가 있는 회사 홈페이지입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1428);--ink:light-dark(#0f1d3d,#e8edf7);--mute:light-dark(#4a5672,#a3afc7);
+--alt:light-dark(#eef3fb,#111d38);--panel:light-dark(#ffffff,#15223f);--soft:light-dark(#d5deee,#26355a);
+--blue:light-dark(#1f5bc6,#6b9cff);--red:#d93a2b;--navy:#0f1d3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Pretendard","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.2;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.12}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lab{display:block;font-size:15px;font-weight:700;color:var(--blue);margin-bottom:10px}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 48px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--mute);font-size:17px;max-width:60ch}
+.btn,button{font:inherit;font-weight:700;font-size:16px;min-height:46px;padding:10px 22px;border-radius:8px;border:1.5px solid var(--soft);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:light-dark(rgba(255,255,255,.96),rgba(11,20,40,.96));border-bottom:1px solid var(--soft)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:66px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:block;background:#fff;border-radius:6px;padding:4px 8px;flex:none}
+.logo img{height:30px;width:auto}
+nav{margin-inline-start:auto;display:flex;gap:2px;overflow-x:auto}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{border-color:var(--blue);color:var(--blue)}
+.hcall{white-space:nowrap}
+@media(max-width:900px){.hcall{display:none}}
+@media(max-width:620px){header .wrap{flex-wrap:wrap;gap:0;padding-top:8px}nav{margin:0 -12px;width:calc(100% + 24px)}nav a{padding:8px 12px}}
+
+.hero{background:var(--navy);color:#fff}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lab{color:#8fb4ff}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);color:#c5d2ee;margin:22px 0 30px;max-width:46ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn:not(.pri){background:transparent;color:#fff;border-color:#5c6f99}
+.hero .btn.pri{background:#2f6be0;border-color:#2f6be0}
+.art{aspect-ratio:6/5;border-radius:16px;overflow:hidden;background:#14274f}
+.art svg{width:100%;height:100%;display:block}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,60px);border-top:1px solid #33456f}
+.facts div{padding:20px 16px 0 0}
+.facts div+div{padding-left:18px;border-left:1px solid #33456f}
+.facts b{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;line-height:1.15}
+.facts b em{font-style:normal;color:#ff6b5c}
+.facts span{color:#a9b8d8;font-size:15px}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border:0;padding-left:0}}
+
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about .txt>p+p{margin-top:16px}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.checks li{padding-left:30px;position:relative;font-weight:600}
+.checks li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:8px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+.prof{margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prof div{background:var(--alt);border-radius:10px;padding:16px 18px}
+.prof dt{font-size:14px;color:var(--mute);font-weight:600}.prof dd{margin:2px 0 0;font-weight:700}
+table{width:100%;border-collapse:collapse}
+.hist td{padding:14px 8px;border-bottom:1px solid var(--soft);vertical-align:top}
+.hist tr:first-child td{border-top:2px solid var(--ink)}
+.hist td:first-child{font-weight:800;font-size:18px;white-space:nowrap;width:6.5em;color:var(--blue)}
+.cert{margin-top:24px;display:flex;gap:16px;align-items:center;border:1.5px solid var(--soft);border-radius:12px;padding:16px 18px}
+.cert i{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--red);display:grid;place-items:center;color:var(--red);font-style:normal;font-weight:800;font-size:13px;line-height:1.1;text-align:center}
+.cert p{font-size:15px;color:var(--mute)}.cert b{color:var(--ink);display:block;font-size:16px}
+@media(max-width:900px){.about,.sec-head{grid-template-columns:1fr}.prof{grid-template-columns:1fr}}
+
+.tech{background:var(--alt)}
+.tgroups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,48px)}
+.tg h3{font-size:15px;color:var(--mute);margin:18px 0 8px}.tg h3:first-child{margin-top:0}
+.tg button{width:100%;justify-content:space-between;text-align:left;border:1.5px solid transparent;background:transparent;padding:12px 14px;margin-bottom:4px;font-size:17px}
+.tg button span{font-size:13px;font-weight:600;color:var(--mute)}
+.tg button[aria-selected=true]{background:var(--panel);border-color:var(--blue);color:var(--blue)}
+.tcard{background:var(--panel);border-radius:16px;padding:clamp(22px,3vw,38px);border:1px solid var(--soft)}
+.tcard .kind{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--alt);color:var(--blue);margin-bottom:12px}
+.tcard h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:12px}
+.tcard>p{color:var(--mute)}
+.tcard ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.tcard li{padding-left:22px;position:relative}
+.tcard li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.zones{margin-top:24px;display:grid;gap:10px}
+.zones>p{font-weight:700;font-size:15px}
+.zones div{display:grid;grid-template-columns:3.5em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.zones i{height:14px;background:var(--alt);border-radius:7px;overflow:hidden}
+.zones s{display:block;height:100%;background:var(--blue);border-radius:7px}
+.zones b{text-align:right}
+@media(max-width:900px){.tgroups{grid-template-columns:1fr}}
+.ceogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px)}
+.ceogrid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:48px}
+.sub{font-size:17px;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.plain+.sub{margin-top:28px}
+.cnum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.cnum div{background:var(--navy);color:#fff;border-radius:14px;padding:18px}
+.cnum b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.1}
+.cnum b em{font-style:normal;color:#ff6b5c;font-size:.6em}
+.cnum span{color:#a9b8d8;font-size:14px}
+.career{display:grid;gap:0}
+.career div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.career .yr{color:var(--mute);font-size:15px;font-weight:600}
+.career .bar{height:8px;border-radius:4px;background:var(--blue);margin-top:8px}
+.career b{display:block}.career small{color:var(--mute);font-size:14px}
+.rnd th,.rnd td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--soft);font-size:15px;vertical-align:top}
+.rnd th{font-size:14px;color:var(--mute)}
+.rnd td:first-child{width:56%}
+.rnd td:nth-child(2){white-space:nowrap}
+.plain{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plain li{padding-left:16px;position:relative}
+.plain li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.clients{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.clients div{border:1.5px solid var(--soft);border-radius:14px;min-height:110px;display:grid;place-items:center;text-align:center;padding:18px;font-size:clamp(18px,1.8vw,21px);font-weight:800}
+.clients div small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.clients div:first-child{background:var(--navy);color:#fff;border-color:var(--navy)}.clients div:first-child small{color:#a9b8d8}
+.dlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dlv div{background:var(--alt);border-radius:14px;padding:20px}
+.dlv b{display:block;color:var(--blue);font-size:24px;font-weight:800}
+.dlv span{font-weight:700}
+@media(max-width:760px){.dlv{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:900px){.ceogrid,.ceogrid2{grid-template-columns:1fr}.career div{grid-template-columns:7em minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:5em!important}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;color:var(--mute);font-size:13px;font-weight:600}.rnd td:nth-child(2){white-space:normal}}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filters button{min-height:44px;padding:8px 18px;border-radius:99px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.prod{background:var(--panel);border:1px solid var(--soft);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{aspect-ratio:16/10;background:light-dark(#eef3fb,#1b2a4d);overflow:hidden}
+.prod .pic img{width:100%;height:100%;object-fit:cover}
+.prod .pic.ct{background:#fff}.prod .pic.ct img{object-fit:contain}
+.prod .pic svg{width:100%;height:100%;display:block}
+.prod .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod .cat{font-size:13px;font-weight:700;color:var(--red)}
+.prod p{color:var(--mute);font-size:15px;flex:1}
+.prod button{margin-top:12px;align-self:flex-start;min-height:44px;padding:8px 16px}
+
+dialog{border:0;border-radius:16px;background:var(--panel);color:var(--ink);padding:0;max-width:min(760px,calc(100% - 24px));width:100%;max-height:calc(100% - 32px)}
+dialog::backdrop{background:rgba(8,14,30,.65)}
+.dh{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:22px 24px;border-bottom:1px solid var(--soft);position:sticky;top:0;background:var(--panel)}
+.db{padding:22px 24px 26px;display:grid;gap:18px}
+.db>p{color:var(--mute)}
+.db img{border-radius:10px}
+.db h4{margin:6px 0 0;font-size:16px}
+.specs th,.specs td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--soft);font-size:15px;vertical-align:top}
+.specs th{width:32%;color:var(--mute);font-weight:600}
+.weeks{display:grid;gap:6px}
+.weeks div{display:grid;grid-template-columns:4em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.weeks i{height:12px;background:var(--alt);border-radius:6px;overflow:hidden}.weeks s{display:block;height:100%;background:var(--blue)}
+.warn{background:light-dark(#fdecea,#3a1916);border-radius:10px;padding:14px 16px;font-size:15px}
+.warn b{color:var(--red)}
+.warn ul{margin:6px 0 0;padding-left:20px}
+.dacts{display:flex;gap:10px;flex-wrap:wrap}
+
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.flow div{padding:20px 16px 0 0;border-top:4px solid var(--soft)}
+.flow div:first-child{border-color:var(--blue)}
+.flow b{display:block;font-size:18px;margin-bottom:4px}
+.flow span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow div{border-top:0;border-left:4px solid var(--soft);padding:12px 0 12px 18px}.flow div:first-child{border-color:var(--blue)}}
+
+.contact{background:var(--navy);color:#fff}
+.contact .lab{color:#8fb4ff}.contact .sec-head p{color:#c5d2ee}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.info dl{margin:0}
+.info dl div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid #33456f}
+.info dt{color:#a9b8d8;font-weight:600}.info dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.info dd a{text-underline-offset:3px}
+.quote{margin-top:28px;font-size:18px;color:#c5d2ee;font-weight:600}
+form{background:var(--panel);color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:16px;display:grid;gap:16px}
+form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;min-height:46px;border:1.5px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:8px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:start;font-weight:500;font-size:14px;color:var(--mute)}
+.chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+#done{display:none;border-top:1px solid var(--soft);padding-top:16px}
+#done.show{display:grid;gap:10px}
+#done pre{white-space:pre-wrap;background:var(--alt);border-radius:8px;padding:12px;font:14px/1.6 "Pretendard",sans-serif;margin:0;max-height:220px;overflow:auto}
+.err{color:var(--red);font-size:14px;font-weight:600}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
+
+footer{background:#0a1430;color:#a9b8d8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:start}
+footer p+p{margin-top:4px}
+footer .btn{background:transparent;color:#fff;border-color:#5c6f99}
+@media(max-width:620px){.hist td{padding:12px 4px}.hist td:first-child{width:5.2em;font-size:16px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="오즈텍스 홈"><img src="logo.png" alt="오즈텍스" width="258" height="72"></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#about">회사소개</a><a href="#ceo">대표</a><a href="#tech">기술</a><a href="#products">제품</a><a href="#clients">납품·협업</a><a href="#process">협업절차</a><a href="#contact">연락처</a>
+    </nav>
+    <a class="btn pri hcall" href="#contact">문의하기</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="lab">스마트 텍스타일 전문기업 오즈텍스</span>
+        <h1>섬유에 센서를 입혀 재활을 데이터로 만듭니다</h1>
+        <p class="lead">오즈텍스는 첨단 센서 기술과 섬유 공학을 결합해 사용자 친화적인 재활 솔루션을 만듭니다. 소재 선정부터 인체공학 패턴, 시제품과 소량 양산까지 직접 수행합니다.</p>
+        <div class="acts"><a class="btn pri" href="#products">제품 보기</a><a class="btn" href="#tech">보유 기술</a></div>
+      </div>
+      <div class="art" role="img" aria-label="전완부에 에어셀 센서 커프를 차고 스마트 장갑을 낀 팔, 센서 신호가 태블릿 그래프로 전송되는 일러스트">
+        <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 6h24M0 18h24" stroke="#1d3566" stroke-width="5"/><path d="M6 0v24M18 0v24" stroke="#19305d" stroke-width="5" stroke-dasharray="6 6"/>
+            </pattern>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c9a8"/><stop offset="1" stop-color="#d9a27c"/></linearGradient>
+            <linearGradient id="cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6be0"/><stop offset="1" stop-color="#1a3f94"/></linearGradient>
+            <linearGradient id="glove" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a6e"/><stop offset="1" stop-color="#1f2a45"/></linearGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14274f"/><stop offset="1" stop-color="#0f1d3d"/></linearGradient>
+          </defs>
+          <rect width="600" height="500" fill="url(#sky)"/>
+          <rect width="600" height="500" fill="url(#weave)" opacity=".55"/>
+          <circle cx="470" cy="120" r="150" fill="#1b3a7a" opacity=".5"/>
+          <g>
+            <rect x="372" y="44" width="196" height="140" rx="14" fill="#0a1430"/>
+            <rect x="382" y="54" width="176" height="120" rx="6" fill="#f4f7fd"/>
+            <text x="394" y="76" font-family="Pretendard,sans-serif" font-size="13" font-weight="700" fill="#0f1d3d">전완근 압력 · 손가락 각도</text>
+            <path d="M394 150h152M394 120h152" stroke="#d5deee"/>
+            <polyline points="394,146 414,138 430,112 446,124 464,96 482,108 500,90 518,104 546,98" fill="none" stroke="#1f5bc6" stroke-width="3.5" stroke-linejoin="round"/>
+            <polyline points="394,158 414,152 430,150 446,140 464,146 482,132 500,138 518,128 546,132" fill="none" stroke="#d93a2b" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <g fill="none" stroke="#8fb4ff" stroke-width="3" stroke-linecap="round">
+            <path d="M312 236a40 40 0 0 1 40-40"/><path d="M296 236a56 56 0 0 1 56-56" opacity=".7"/><path d="M280 236a72 72 0 0 1 72-72" opacity=".4"/>
+          </g>
+          <ellipse cx="300" cy="452" rx="250" ry="16" fill="#060d1f" opacity=".5"/>
+          <path d="M-20 400 C 80 380, 170 330, 250 300 L 282 352 C 200 392, 100 440, -20 470 Z" fill="url(#skin)"/>
+          <path d="M-20 400 C 80 380, 170 330, 250 300 L 256 310 C 170 342, 80 392, -20 414 Z" fill="#f8dcc4" opacity=".7"/>
+          <g>
+            <path d="M92 362 L 196 318 L 224 380 L 120 428 Z" fill="url(#cuff)"/>
+            <path d="M92 362 L 196 318 L 201 330 L 97 374 Z" fill="#5d8ef0"/>
+            <rect x="122" y="358" width="30" height="40" rx="10" transform="rotate(-23 137 378)" fill="#f4f7fd" opacity=".92"/>
+            <rect x="160" y="342" width="30" height="40" rx="10" transform="rotate(-23 175 362)" fill="#f4f7fd" opacity=".92"/>
+            <circle cx="137" cy="378" r="5" fill="#d93a2b"/><circle cx="175" cy="362" r="5" fill="#d93a2b"/>
+          </g>
+          <g>
+            <path d="M246 296 C 268 270, 300 262, 330 266 L 372 262 C 386 262, 390 278, 378 284 L 344 292 L 402 286 C 418 285, 420 302, 404 306 L 350 316 L 400 318 C 414 320, 412 336, 398 336 L 344 336 L 386 344 C 398 348, 394 362, 382 362 L 328 360 C 306 372, 286 368, 282 352 Z" fill="url(#glove)"/>
+            <path d="M330 266 C 340 240, 356 222, 368 214 C 380 208, 390 220, 382 230 L 356 266 Z" fill="url(#glove)"/>
+            <g stroke="#8fb4ff" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M300 280 L 370 272"/><path d="M310 302 L 396 296"/><path d="M314 326 L 392 328"/><path d="M312 346 L 378 352"/><path d="M340 258 L 370 224"/>
+            </g>
+            <g fill="#d93a2b"><circle cx="370" cy="272" r="4.5"/><circle cx="396" cy="296" r="4.5"/><circle cx="392" cy="328" r="4.5"/><circle cx="378" cy="352" r="4.5"/><circle cx="370" cy="224" r="4.5"/></g>
+            <rect x="262" y="300" width="34" height="22" rx="4" fill="#0a1430" stroke="#8fb4ff" stroke-width="2"/>
+            <circle cx="288" cy="306" r="3" fill="#4ade80"/>
+          </g>
+          <g font-family="Pretendard,sans-serif" font-size="15" font-weight="700">
+            <rect x="60" y="440" width="150" height="34" rx="17" fill="#f4f7fd"/><text x="76" y="462" fill="#0f1d3d">에어셀 압력 커프</text>
+            <path d="M134 440 L 146 404" stroke="#f4f7fd" stroke-width="2"/>
+            <rect x="330" y="398" width="168" height="34" rx="17" fill="#f4f7fd"/><text x="346" y="420" fill="#0f1d3d">동작 감지 스마트 장갑</text>
+            <path d="M380 398 L 360 366" stroke="#f4f7fd" stroke-width="2"/>
+            <rect x="196" y="222" width="104" height="34" rx="17" fill="#d93a2b"/><text x="212" y="244" fill="#fff">PCB 탈부착</text>
+            <path d="M248 256 L 274 298" stroke="#d93a2b" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>2021</b><span>개업 · 대구</span></div>
+      <div><b>여성기업</b><span>확인 2024.04 – 2027.04</span></div>
+      <div><b>5<em>개</em></b><span>제품군</span></div>
+      <div><b>원스톱</b><span>기획 · 시제품 · 소량 양산</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">회사소개</span><h2>스마트 웨어러블의 새로운 표준을 만듭니다</h2></div>
+      <p>섬유 소재와 제품화 경험을 바탕으로 센서를 옷과 보조기구 안에 자연스럽게 넣는 회사입니다.</p>
+    </div>
+    <div class="about">
+      <div class="txt">
+        <p>오즈텍스(OZTEX)는 2021년 대구에서 문을 연 스마트 텍스타일 전문기업입니다. 섬유 소재 기술과 제품화 기술을 바탕으로 재활 현장과 일상에서 쓰는 웨어러블 기기, 기능성 침구를 개발합니다.</p>
+        <p>정밀 센서를 섬유 제품에 통합하고, 전자 부품을 분리해 세탁할 수 있게 설계합니다. 물리치료사·작업치료사 등 현장의 피드백을 빠르게 시제품에 반영하고, 소량 양산까지 직접 대응합니다.</p>
+        <ul class="checks"><li>국산 재활 웨어러블의 표준화 선도</li><li>임상 현장에 맞춘 실용적인 디자인</li><li>사용자 맞춤형, 데이터 기반 재활 지원</li></ul>
+        <dl class="prof">
+          <div><dt>상호 / 대표</dt><dd>오즈텍스 (OZTEX) / 김윤영</dd></div>
+          <div><dt>사업자등록번호</dt><dd>183-33-01262</dd></div>
+          <div><dt>업태</dt><dd>전문, 과학 및 기술서비스업</dd></div>
+          <div><dt>종목</dt><dd>기타 공학 연구개발업, 사업 및 무형재산권 중개업, 기타 전문 서비스업</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 style="margin-bottom:14px">연혁</h3>
+        <table class="hist"><tbody id="hist"></tbody></table>
+        <div class="cert"><i>여성<br>기업</i><p><b>여성기업 확인</b>대구경북지방중소벤처기업청 · 유효기간 2024.04.18 – 2027.04.17</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ceo" id="ceo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">대표 소개</span><h2>섬유 연구 22년을 제품으로 잇습니다</h2></div>
+      <p>오즈텍스 김윤영 대표는 염색·기능물질 공학을 전공하고 산업부 산하 섬유·패션 전문연구기관에서 22년간 국가 R&D를 기획·수행했습니다. 그 경험을 오즈텍스의 소재기술과 제품화 기술로 이어가고 있습니다.</p>
+    </div>
+    <div class="ceogrid">
+      <div class="cnum" id="cnum"></div>
+      <div>
+        <h3 class="sub">경력</h3>
+        <div class="career" id="career"></div>
+      </div>
+    </div>
+    <div class="ceogrid2">
+      <div>
+        <h3 class="sub">주요 국가 R&D 수행 과제</h3>
+        <table class="rnd stack"><thead><tr><th>과제</th><th>기간</th><th>발주처</th></tr></thead><tbody id="rnd"></tbody></table>
+        <p class="note">출처: NTIS 국가연구개발사업 수행실적</p>
+      </div>
+      <div>
+        <h3 class="sub">학력</h3>
+        <ul class="plain" id="edu"></ul>
+        <h3 class="sub">자격 · 수상</h3>
+        <ul class="plain" id="awd"></ul>
+        <h3 class="sub">대외 활동</h3>
+        <ul class="plain" id="ext"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tech" id="tech">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">보유 기술</span><h2>소재기술과 제품화 기술</h2></div>
+      <p>섬유를 포함한 소재를 다루는 기술과, 그 소재에 센서·구조를 더해 실제 제품으로 만드는 기술입니다. 항목을 선택하면 상세 내용을 볼 수 있습니다.</p>
+    </div>
+    <div class="tgroups">
+      <div class="tg" id="tlist" role="tablist" aria-label="보유 기술 목록"></div>
+      <div class="tcard" id="tcard" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">제품</span><h2>재활부터 수면까지, 몸에 닿는 스마트 제품</h2></div>
+      <p>상지 재활 평가, 근력 강화, 수면 환경 개선을 위한 제품군입니다. 상세보기에서 주요 특징과 사용 정보를 확인할 수 있습니다.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="제품 분야"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="clients">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">납품실적 · 협업</span><h2>연구기관과 기업이 오즈텍스 제품을 씁니다</h2></div>
+      <p>공공 연구기관의 연구용 스마트 의류·장갑부터 기업 납품까지, 기획한 제품을 실제로 만들어 공급해 왔습니다.</p>
+    </div>
+    <div class="clients" id="clist"></div>
+    <h3 class="sub" style="margin-top:44px">한국기계연구원 납품 내역</h3>
+    <div class="dlv" id="dlv"></div>
+    <h3 class="sub" style="margin-top:44px">협업 파트너</h3>
+    <div class="clients" id="plist"></div>
+  </div>
+</section>
+
+<section class="band" id="process" style="background:var(--alt)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">협업절차</span><h2>데모부터 현장 적용까지</h2></div>
+      <p>의료·재활 기관과 기업을 위한 단계별 협업 모델입니다. 시범 도입부터 공동 연구, 조달 진입까지 함께 준비합니다.</p>
+    </div>
+    <div class="flow" id="flow"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="lab">연락처</span><h2>제품 도입과 협업을 문의하세요</h2></div>
+      <p>제품 시연, 시범 도입, 공동 연구개발, 맞춤 시제품 제작 모두 상담할 수 있습니다.</p>
+    </div>
+    <div class="cgrid">
+      <div class="info">
+        <dl id="info"></dl>
+        <p class="quote">“사람을 위한 따뜻한 기술, 오즈텍스가 함께 하겠습니다.”</p>
+      </div>
+      <form id="qform" novalidate>
+        <div class="row">
+          <label for="f-name">성함<input id="f-name" autocomplete="name"></label>
+          <label for="f-org">소속 (기관·회사)<input id="f-org" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label for="f-tel">연락처<input id="f-tel" type="tel" autocomplete="tel"></label>
+          <label for="f-mail">이메일<input id="f-mail" type="email" autocomplete="email"></label>
+        </div>
+        <label for="f-type">문의 분야<select id="f-type"></select></label>
+        <label for="f-msg">문의 내용<textarea id="f-msg" placeholder="관심 제품, 사용 환경, 필요한 수량이나 일정 등을 적어주세요."></textarea></label>
+        <label class="chk" for="f-agree"><input id="f-agree" type="checkbox"> 상담을 위한 개인정보(성함, 연락처, 이메일) 수집·이용에 동의합니다.</label>
+        <p class="err" id="ferr" role="alert"></p>
+        <button class="btn pri" type="submit" style="justify-self:start">문의 내용 작성 완료</button>
+        <div id="done" aria-live="polite">
+          <b>아래 내용을 메일로 보내주시면 접수됩니다.</b>
+          <pre id="out"></pre>
+          <div class="dacts"><a class="btn pri" id="mailgo" href="#">메일 앱으로 보내기</a><button type="button" id="copy">내용 복사</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:40px">
+  <div class="wrap">
+    <div>
+      <p><b style="color:#fff">오즈텍스 (OZTEX)</b> · 대표 김윤영 · 사업자등록번호 183-33-01262</p>
+      <p id="faddr"></p>
+      <p style="margin-top:10px">© 2026 오즈텍스. All rights reserved.</p>
+    </div>
+    <a class="btn" href="#top">맨 위로</a>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== 회사 정보 ===== */
+const CO={name:'오즈텍스',ceo:'김윤영',tel:'010-8895-2537',mail:'5ztextowearable@gmail.com',
+  addr:'대구광역시 북구 연경지묘로 2, 1동 4층 405-n164호 (연경동, 태왕아너스스퀘어)'};
+const HIST=[
+  ['2026.11','사업장 이전 (대구광역시 북구 연경동)'],
+  ['2026','Well Bedding(침장) 글로컬 사업 수행 (대구경북섬유직물공업협동조합)'],
+  ['2026.03','써모-어댑티브 가중 침구 일본 시장 진출 전략 수립'],
+  ['2025.09','BFO(혈류 최적화) 재활 트레이닝 제품 공급, 제품소개서 발간'],
+  ['2025','센서커버용 데이터글로브 장갑 제작·납품 (한국기계연구원)'],
+  ['2024.04','여성기업 확인 (대구경북지방중소벤처기업청)'],
+  ['2023','상체 동작감지용 스마트 의류 제작·납품 (한국기계연구원)'],
+  ['2022','메타버스 구현용 웨어러블 착용 의류 제작·납품 (한국기계연구원)'],
+  ['2021.12','오즈텍스 개업']
+];
+const TECH=[
+ {g:'소재기술',t:'섬유 기반 전자 융합',k:'Textile + Electronics',
+  d:'전도성 소재와 인체공학 패턴을 활용해 센서와 회로를 섬유 제품 안에 통합합니다. 전자 부품은 모듈형으로 분리할 수 있어 세탁과 유지보수가 쉽습니다.',
+  p:['<b>전도성 소재</b> 섬유 위에 신호 경로를 구성','<b>모듈형 구조</b> PCB 탈부착으로 세탁·교체 편의성 확보','<b>센서 통합</b> 에어셀·동작 감지 센서를 섬유 제품에 일체화']},
+ {g:'소재기술',t:'기능성 소재와 인체공학 패턴',k:'Material & Pattern',
+  d:'장시간 착용해도 편안한 통기성·신축성 소재와 피부 자극을 줄인 원단을 고르고, 다양한 신체 사이즈에 맞는 패턴을 설계합니다.',
+  p:['<b>기능성 소재</b> 통기성·신축성 소재, 피부 자극 최소화 원단','<b>위생 관리</b> 전자 부품 분리 후 세탁 가능한 구조로 병원 감염 관리에 유리','<b>맞춤형 착용</b> 상·하지 사이즈에 대응하는 조절식 벨크로 패턴']},
+ {g:'소재기술',t:'가중·보온 다층 섬유 구조',k:'Thermo-Adaptive',
+  d:'고밀도 유리비드·폴리비드로 하중을 주면서도 보온성을 높인 다층 침구 구조입니다. 부위별로 하중을 나누고, 국소 과열을 막는 통기 패턴을 적용합니다.',
+  p:['<b>이중 외피</b> 고밀도 극세사 + 면 혼방, 유아 라인은 유기농 면','<b>격자형 봉제</b> 독립 포켓으로 비드 쏠림 방지, 균일한 하중 유지','<b>측면 통기 패턴</b> 국소 과열 방지','<b>패시브 단열 레이어</b> 전력 없이 보온 효과 강화'],
+  z:[['어깨',20],['흉부',15],['복부',35],['다리',30]]},
+ {g:'제품화 기술',t:'정밀 센싱 하드웨어',k:'Sensing',
+  d:'한국기계연구원이 개발한 에어셀 센서와 동작 감지 센서를 섬유 제품에 적용해, 재활 중의 근육 압력과 손가락 움직임을 정밀하게 측정합니다.',
+  p:['<b>전완근 변화 측정</b> 에어셀(Air-cell) 기반 압력 감지, 2-Cell 방식으로 정밀도 향상','<b>손가락 동작 감지</b> 굴곡·신전 감지 센서 모듈, 측정 위치 가변형 설계','<b>유지보수 설계</b> PCB 모듈 탈부착으로 고장 시 신속한 부분 교체']},
+ {g:'제품화 기술',t:'데이터 연동과 확장성',k:'Data',
+  d:'치료 중 발생하는 압력·동작 데이터를 실시간으로 보여주고 저장해, 재활 경과를 수치로 확인할 수 있게 합니다.',
+  p:['<b>실시간 로깅</b> 압력·동작 데이터 시각화 및 저장','<b>유연한 인터페이스</b> Bluetooth 무선 통신, USB 유선 연결 지원','<b>분석 리포트</b> 재활 결과 확인용 정량 데이터 리포트 (옵션)']},
+ {g:'제품화 기술',t:'맞춤형 시제품·양산 지원',k:'Prototype → Production',
+  d:'기획부터 시제품 제작, 소량 양산까지 전 과정을 직접 수행합니다. 환자별 측정 부위를 조정할 수 있는 가변형 디자인과 현장 피드백 반영이 강점입니다.',
+  p:['<b>현장 커스터마이징</b> 물리치료사·작업치료사 피드백을 반영한 신속한 시제품 수정','<b>전문 교육</b> 도입 시 착용법과 데이터 해석 교육 제공','<b>원스톱 서비스</b> 기획 → 시제품 → 소량 양산 자체 대응']}
+];
+const CATS=['전체','재활 웨어러블','재활 트레이닝','수면·침구','산업 안전'];
+const PROD=[
+ {n:'손 동작 감지용 커프',c:'재활 웨어러블',s:'전완근 압력 변화 측정 시스템',ic:'cuff',
+  d:'전완부에 착용해 근육이 수축할 때의 압력 변화를 측정합니다. 환자별 근육 포인트에 맞춰 센서 위치를 조정할 수 있습니다.',
+  sp:[['센서','에어셀(Air-cell) 2개, 근육 수축 시 압력 변화 감지'],['위치 조정','환자별 근육 포인트에 맞춰 센서 위치 미세 조정'],['세탁','센서 분리 후 커프 세탁 가능'],['적용 분야','상지 재활 평가, 작업치료 동작 분석']]},
+ {n:'웨어러블 스마트 장갑',c:'재활 웨어러블',s:'손가락 굴곡·신전 정밀 추적',ic:'glove',
+  d:'손가락 마디별 움직임을 실시간으로 데이터화하는 재활용 장갑입니다. 다양한 손 크기에 밀착되는 신축성 소재를 사용합니다.',
+  sp:[['센서','손가락 마디별 굴곡·신전 동작 감지'],['구조','PCB 탈부착, 전자 모듈 교체형으로 유지보수 비용 절감'],['소재','신축성 소재, 인체공학적 핏'],['적용 분야','미세 운동 훈련, 기능적 손 사용 평가']]},
+ {n:'BFO 재활 트레이닝 (KAATSU 에어밴드)',c:'재활 트레이닝',s:'혈류 최적화 기반 근력 강화',img:'kaatsu.jpg',ct:1,
+  d:'팔이나 다리에 에어밴드를 착용해 혈류를 일시적·점진적으로 조절하며 운동하는 혈류 최적화(BFO) 트레이닝 시스템입니다. 무거운 중량 없이 낮은 강도로 운동할 수 있어 재활과 고령자 운동에 활용됩니다.',
+  sp:[['구성','KAATSU 컨트롤러 + 팔·다리 에어밴드'],['모드','사이클(초보자 권장) · 프로그레시브(숙련자) · 콘스턴트(고급 사용자)'],['착용 위치','팔: 어깨 삼각근 바로 아래 / 다리: 골반과 만나는 지점 바로 아래'],['적용 분야','근감소증 예방, 고령자 재활, 근지구력 강화']],
+  kaatsu:1},
+ {n:'사용자 맞춤형 가중 보온 블랭킷',c:'수면·침구',s:'써모-어댑티브 가중 침구',img:'blanket-card.jpg',full:'blanket.jpg',
+  d:'기존 중력 블랭킷에 보온 기능을 더한 침구입니다. 부위별로 하중을 다르게 주고, 패시브 단열 레이어로 전기 없이 따뜻함을 유지합니다. 협력 제조사 Z사의 20년 이상 제조 경험과 함께 개발했습니다.',
+  sp:[['하중','체중의 약 10%, 고밀도 유리비드·폴리비드'],['부위별 하중','어깨 20% · 흉부 15% · 복부 35% · 다리 30%'],['외피','고밀도 극세사 + 면 혼방 / 유아 라인 유기농 면'],['구조','격자형 봉제 독립 포켓, 측면 통기 패턴, 패시브 단열 레이어'],['라인업','성인용, 영유아용(1세 이상, 2~4kg)']]},
+ {n:'산업용 안전 헬멧 (Ray-X)',c:'산업 안전',s:'산업 현장 작업자 머리 보호',ic:'helmet',
+  d:'산업 현장 작업자를 위한 안전 헬멧입니다. 머리 형태에 맞는 착용감과 장시간 착용 편의성을 고려해 설계했습니다.',
+  sp:[['분야','산업 현장 작업자 안전'],['상세 사양','자료 준비 중 — 문의 시 안내']]}
+];
+const CNUM=[['22','년','섬유·패션 전문연구기관 재직'],['83','건','국가 R&D 과제 참여'],['8','건','주관 총괄책임'],['20','건+','참여·위탁 책임']];
+const CAREER=[
+  ['2021.12 – 현재','오즈텍스 대표','스마트 텍스타일 연구개발·제품화'],
+  ['2004.06 – 2021.11','한국패션산업연구원 본부장','산업부 산하 전문연구기관, 국가 R&D 사업 기획·수행'],
+  ['1999.01 – 2004.03','다이텍연구원 연구원','섬유 염색가공 전문연구기관'],
+  ['2016.03 – 2021.11','대구테크노파크 NT-100 스타기업 전담 PM','스타기업 R&D·기술사업화 지원 (6년)']
+];
+const RND=[
+  ['운동 분석과 인터랙티브 헬스케어 서비스가 가능한 통합 운영 시스템 내장 고내구성 스마트 웨어 및 서비스 플랫폼 개발','2021.04 – 2023.01','산업통상자원부 (KEIT)'],
+  ['미세 에어셀 구조 및 섬유 기반 체압감지 센서를 적용한 능동적 액추에이팅 체압분산 에어매트리스 개발','2017.04 – 2019.12','산업통상자원부 (KEIT)'],
+  ['Class 6 Pass 수준의 감염성 생물체 저항성 보호복 패턴 및 디자인 개발','2019.04 – 2021.11','보건복지부 (방역연계범부처감염병연구개발사업단)'],
+  ['방역의료진 고글·마스크 일체형 헤드보호구 개발을 위한 인체연구 및 착의성 평가','2020.09 – 2021.08','보건복지부 (범부처전주기의료기기개발사업단)'],
+  ['인공지능 학습용 데이터 구축 사업 — K-Fashion 이미지 AI 데이터 (참여책임)','2020.05 – 2020.12','과학기술정보통신부 (한국정보화진흥원)']
+];
+const EDU=['경북대학교 기능물질공학 박사 수료','경북대학교 산업공학(염색공학) 석사'];
+const AWD=['대만 국제발명대회 금상','연구개발유공자 표창 (한국섬유산업연합회)','대구시장상 3회','기술거래사 (산업통상자원부)','기술거래가치평가사 · ESG 전문가 · 글로벌 M&A 컨설턴트'];
+const EXT=['창원대학교 생활과학연구소 겸임연구원 (2026~)','한국기술거래사회 부회장 (2025~)','범부처 R&D 평가위원 (산업부·중기부·과기부 등)','대구테크노파크 스타기업 자문 전문위원 (2024~)','외교부 ODA 파견전문가 — 에티오피아 가죽산업 기술지원 (2023~)'];
+const CLIENTS=[['한국기계연구원','정부출연연구기관'],['(주)줌랩',''],['(주)코리아에듀테크',''],['주식회사 엘라인','']];
+const PARTNERS=[['블렌디드랩','패션 AI 서비스 개발'],['Z사','가중 침구 제조 (20년+)']];
+const DLV=[['2022','메타버스 구현용 웨어러블 착용 의류'],['2023','상체 동작감지용 스마트 의류'],['2025','센서커버용 데이터글로브 장갑']];
+const FLOW=[['데모 미팅','제품 시연과 적합성 검토'],['시범 도입','테스트 기관·부서 선정, 소수 세트 파일럿'],['협약 체결','협력 범위 설정과 시범 계약'],['현장 적용','치료사 피드백으로 현장 최적화'],['교육·리포트','정기 운용 교육, 재활 데이터 요약 리포트']];
+/* =================== */
+
+const $=id=>document.getElementById(id);
+$('hist').innerHTML=HIST.map(([y,t])=>`<tr><td>${y}</td><td>${t}</td></tr>`).join('');
+$('cnum').innerHTML=CNUM.map(([v,u,l])=>`<div><b>${v}<em>${u}</em></b><span>${l}</span></div>`).join('');
+$('career').innerHTML=CAREER.map(([y,b,s])=>`<div><span class="yr">${y}</span><span><b>${b}</b><small>${s}</small></span></div>`).join('');
+$('rnd').innerHTML=RND.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('edu').innerHTML=EDU.map(x=>`<li>${x}</li>`).join('');
+$('awd').innerHTML=AWD.map(x=>`<li>${x}</li>`).join('');
+$('ext').innerHTML=EXT.map(x=>`<li>${x}</li>`).join('');
+$('clist').innerHTML=CLIENTS.map(([n,d])=>`<div><span>${n}${d?`<small>${d}</small>`:''}</span></div>`).join('')+'<div style="font-size:16px;color:var(--mute);font-weight:600">외 다수</div>';
+$('plist').innerHTML=PARTNERS.map(([n,d])=>`<div><span>${n}<small>${d}</small></span></div>`).join('');
+$('dlv').innerHTML=DLV.map(([y,t])=>`<div><b>${y}</b><span>${t}</span></div>`).join('');
+$('flow').innerHTML=FLOW.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const groups=[...new Set(TECH.map(t=>t.g))];
+$('tlist').innerHTML=groups.map(g=>`<h3>${g}</h3>`+TECH.map((t,i)=>t.g==g?`<button role="tab" id="tab${i}" aria-controls="tcard" aria-selected="${i==0}" tabindex="${i?-1:0}" data-i="${i}">${t.t}<span>${t.k}</span></button>`:'').join('')).join('');
+const tabs=()=>[...$('tlist').querySelectorAll('button')];
+function showTech(i){
+  const t=TECH[i];
+  tabs().forEach(b=>{const on=+b.dataset.i==i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+  $('tcard').setAttribute('aria-labelledby','tab'+i);
+  $('tcard').innerHTML=`<span class="kind">${t.g}</span><h3>${t.t}</h3><p>${t.d}</p><ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul>`+
+   (t.z?`<div class="zones"><p>부위별 하중 배분</p>${t.z.map(([l,v])=>`<div><span>${l}</span><i><s style="width:${v/35*100}%"></s></i><b>${v}%</b></div>`).join('')}</div>`:'');
+}
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTech(+b.dataset.i)});
+$('tlist').addEventListener('keydown',e=>{
+  const cur=tabs().findIndex(b=>b.getAttribute('aria-selected')=='true');let n=null;
+  if(e.key=='ArrowDown'||e.key=='ArrowRight')n=(cur+1)%TECH.length;if(e.key=='ArrowUp'||e.key=='ArrowLeft')n=(cur+TECH.length-1)%TECH.length;
+  if(n!=null){e.preventDefault();showTech(n);tabs()[n].focus()}});
+showTech(0);
+
+const IC={
+ cuff:`<rect width="320" height="200" fill="#e3ebf9"/><path d="M-10 150 C 80 130, 180 100, 330 60 L 330 120 C 190 150, 90 185, -10 200 Z" fill="#e8b996"/><path d="M90 128 L 210 96 L 228 150 L 106 184 Z" fill="#1f5bc6"/><path d="M90 128 L 210 96 L 213 106 L 93 138 Z" fill="#5d8ef0"/><rect x="118" y="122" width="34" height="44" rx="10" transform="rotate(-15 135 144)" fill="#fff"/><rect x="164" y="110" width="34" height="44" rx="10" transform="rotate(-15 181 132)" fill="#fff"/><circle cx="135" cy="144" r="6" fill="#d93a2b"/><circle cx="181" cy="132" r="6" fill="#d93a2b"/><g fill="none" stroke="#1f5bc6" stroke-width="3" stroke-linecap="round"><path d="M240 60a24 24 0 0 1 24 24"/><path d="M240 44a40 40 0 0 1 40 40" opacity=".5"/></g>`,
+ glove:`<rect width="320" height="200" fill="#e3ebf9"/><path d="M110 200 L 120 120 C 122 100, 130 92, 140 90 L 140 40 C 140 28, 158 28, 158 40 L 160 86 L 166 30 C 168 16, 186 18, 184 32 L 180 88 L 192 38 C 196 26, 212 30, 208 42 L 196 96 L 210 62 C 216 50, 232 56, 226 68 L 206 120 C 200 150, 196 170, 196 200 Z" fill="#2a3958"/><path d="M120 120 L 98 98 C 88 88, 100 74, 112 84 L 140 108" fill="#2a3958"/><g stroke="#8fb4ff" stroke-width="3" stroke-linecap="round"><path d="M149 100V46"/><path d="M170 98l5-62"/><path d="M188 102l12-56"/><path d="M200 112l18-44"/><path d="M128 112l-20-20"/></g><g fill="#d93a2b"><circle cx="149" cy="46" r="5"/><circle cx="175" cy="36" r="5"/><circle cx="200" cy="46" r="5"/><circle cx="218" cy="68" r="5"/><circle cx="108" cy="92" r="5"/></g><rect x="138" y="140" width="44" height="28" rx="5" fill="#0f1d3d" stroke="#8fb4ff" stroke-width="2"/><circle cx="172" cy="148" r="3.5" fill="#4ade80"/>`
+};
+IC.helmet=`<rect width="320" height="200" fill="#e3ebf9"/><ellipse cx="160" cy="170" rx="110" ry="10" fill="#0f1d3d" opacity=".15"/><path d="M70 150 C 70 80, 110 44, 160 44 C 210 44, 250 80, 250 150 Z" fill="#f2b417"/><path d="M90 140 C 92 90, 120 58, 160 56" stroke="#fff3c4" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/><path d="M146 46 h28 v100 h-28 Z" fill="#d99c06"/><path d="M50 150 h220 c8 0 8 14 0 14 H50 c-8 0-8-14 0-14 Z" fill="#c98f05"/><rect x="186" y="96" width="40" height="22" rx="4" fill="#0f1d3d"/><circle cx="216" cy="103" r="3.5" fill="#d93a2b"/>`;
+let cat='전체';
+$('filters').innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==cat}">${c}</button>`).join('');
+function renderProd(){
+  $('pgrid').innerHTML=PROD.map((p,i)=>[p,i]).filter(([p])=>cat=='전체'||p.c==cat).map(([p,i])=>`<article class="prod">
+   <div class="pic${p.ct?' ct':''}">${p.img?`<img src="${p.img}" alt="${p.n}" loading="lazy">`:`<svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${IC[p.ic]}</svg>`}</div>
+   <div class="bd"><span class="cat">${p.c}</span><h3>${p.n}</h3><p>${p.s}</p><button type="button" data-i="${i}">상세보기</button></div></article>`).join('');
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;
+  $('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==cat));renderProd()});
+renderProd();
+
+const KA=`<h4>처음 6주 적응 계획</h4><div class="weeks">${[1,2,3,4,5,6].map(w=>`<div><span>${w}주차</span><i><s style="width:${w/6*100}%"></s></i><span>하루 ${w}세트</span></div>`).join('')}</div>
+ <h4>필수 안전 수칙</h4><ul style="margin:0;padding-left:20px"><li>항상 사이클 모드, 낮은(Low) 압력, 짧은 시간으로 시작</li><li>4개 밴드 동시 사용 금지 — 팔 또는 다리 중 한쪽만</li><li>모세혈관 재충전 시간(CRT) 3초 이내 유지, 피부색이 창백·회색·파란색이면 중단</li><li>세션 전·중·후 충분한 수분 섭취</li></ul>
+ <div class="warn"><b>의사 상담이 필요한 경우</b><ul><li>50세 이상</li><li>임신, 암, 고혈압, 심장 질환이 있는 경우</li><li>심박 조율기 착용자</li><li>급성 심근경색, 폐색전증, 골절 등이 있는 경우</li><li>기타 질환으로 치료를 받고 있는 경우</li></ul></div>`;
+const dlg=document.createElement('dialog');document.body.appendChild(dlg);
+$('pgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=PROD[+b.dataset.i];
+  dlg.innerHTML=`<div class="dh"><div><span class="lab" style="margin:0">${p.c}</span><h3 style="font-size:24px">${p.n}</h3></div><button type="button" id="dx">닫기</button></div>
+  <div class="db">${p.full?`<img src="${p.full}" alt="기존 중력 블랭킷과 사용자 맞춤형 가중 보온 블랭킷 비교 이미지">`:''}<p>${p.d}</p>
+  <table class="specs"><tbody>${p.sp.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>${p.kaatsu?KA:''}
+  <div class="dacts"><button type="button" class="btn pri" id="dq">이 제품 문의하기</button></div></div>`;
+  dlg.showModal();
+  $('dx').onclick=()=>dlg.close();
+  $('dq').onclick=()=>{dlg.close();$('f-type').value=p.c;$('f-msg').value=`[${p.n}] 관련 문의드립니다.\n`;location.hash='contact';$('f-name').focus()};
+});
+dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
+
+$('info').innerHTML=[['상호 / 대표',`${CO.name} (OZTEX) / ${CO.ceo} 대표`],['휴대전화',`<a href="tel:${CO.tel.replace(/-/g,'')}">${CO.tel}</a>`],['이메일',`<a href="mailto:${CO.mail}">${CO.mail}</a>`],['주소',CO.addr]]
+  .map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+$('faddr').textContent=`${CO.addr} · ${CO.tel} · ${CO.mail}`;
+$('f-type').innerHTML=CATS.slice(1).concat(['맞춤 시제품·양산','공동 연구·협업 제안','기타']).map(c=>`<option>${c}</option>`).join('');
+
+let draft='';const FK=['f-name','f-org','f-tel','f-mail','f-type','f-msg'];
+try{const s=JSON.parse(localStorage.getItem('oz-draft')||'{}');FK.forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
+$('qform').addEventListener('input',()=>{try{const o={};FK.forEach(k=>o[k]=$(k).value);localStorage.setItem('oz-draft',JSON.stringify(o))}catch(e){}});
+$('qform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const miss=[['f-name','성함'],['f-tel','연락처'],['f-msg','문의 내용']].filter(([k])=>!$(k).value.trim()).map(([,l])=>l);
+  if(miss.length){$('ferr').textContent=miss.join(', ')+'을(를) 입력해 주세요.';return}
+  if(!$('f-agree').checked){$('ferr').textContent='개인정보 수집·이용에 동의해 주세요.';return}
+  $('ferr').textContent='';
+  const subj=`[문의] ${$('f-type').value} - ${$('f-org').value||$('f-name').value}`;
+  draft=`${subj}\n\n성함: ${$('f-name').value}\n소속: ${$('f-org').value||'-'}\n연락처: ${$('f-tel').value}\n이메일: ${$('f-mail').value||'-'}\n문의 분야: ${$('f-type').value}\n\n문의 내용:\n${$('f-msg').value}`;
+  $('out').textContent=draft;
+  $('mailgo').href=`mailto:${CO.mail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(draft)}`;
+  $('done').classList.add('show');
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사 실패 – 직접 선택해 복사하세요'}});
+
+const links=[...document.querySelectorAll('nav a')];
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['about','ceo','tech','products','clients','process','contact'].forEach(id=>navObs.observe($(id)));
+}
+</script>
+</body>
+</html>
