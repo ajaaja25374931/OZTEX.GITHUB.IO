@@ -182,6 +182,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;min-height:4
 textarea{min-height:130px;resize:vertical}
 .chk{display:flex;gap:10px;align-items:start;font-weight:500;font-size:14px;color:var(--mute)}
 .chk input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.sent{display:none;background:light-dark(#e8f3ec,#14301f);color:light-dark(#145c2e,#8fe0ab);border-radius:10px;padding:16px;font-weight:700}.sent.show{display:block}
 #done{display:none;border-top:1px solid var(--soft);padding-top:16px}
 #done.show{display:grid;gap:10px}
 #done pre{white-space:pre-wrap;background:var(--alt);border-radius:8px;padding:12px;font:14px/1.6 "Pretendard",sans-serif;margin:0;max-height:220px;overflow:auto}
@@ -413,9 +414,11 @@ footer .btn{background:transparent;color:#fff;border-color:#5c6f99}
         <label for="f-msg">문의 내용<textarea id="f-msg" placeholder="관심 제품, 사용 환경, 필요한 수량이나 일정 등을 적어주세요."></textarea></label>
         <label class="chk" for="f-agree"><input id="f-agree" type="checkbox"> 상담을 위한 개인정보(성함, 연락처, 이메일) 수집·이용에 동의합니다.</label>
         <p class="err" id="ferr" role="alert"></p>
-        <button class="btn pri" type="submit" style="justify-self:start">문의 내용 작성 완료</button>
+        <input type="text" id="f-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button class="btn pri" type="submit" id="fsend" style="justify-self:start">문의 보내기</button>
+        <div id="sent" class="sent" role="status" aria-live="polite"></div>
         <div id="done" aria-live="polite">
-          <b>아래 내용을 메일로 보내주시면 접수됩니다.</b>
+          <b id="donemsg">아래 내용을 메일로 보내주시면 접수됩니다.</b>
           <pre id="out"></pre>
           <div class="dacts"><a class="btn pri" id="gmailgo" href="#" target="_blank" rel="noopener">Gmail로 보내기</a><a class="btn" id="mailgo" href="#">기본 메일 앱으로 보내기</a><button type="button" id="copy">내용 복사</button></div>
           <p class="note" style="margin:0">다른 메일(네이버·다음 등)을 쓰시면 "내용 복사" 후 받는 사람에 5ztextowearable@gmail.com 을 넣어 보내주세요.</p>
@@ -440,6 +443,8 @@ footer .btn{background:transparent;color:#fff;border-color:#5c6f99}
 <script>
 {
 /* ===== 회사 정보 ===== */
+/* Formspree 폼 ID (formspree.io/f/ 뒤의 값). 비워두면 메일 보내기 버튼 방식으로 동작 */
+const FORMSPREE_ID='';
 const CO={name:'오즈텍스',ceo:'김윤영',tel:'010-8895-2537',mail:'5ztextowearable@gmail.com',
   addr:'대구광역시 북구 연경지묘로 2, 1동 4층 405-n164호 (연경동, 태왕아너스스퀘어)'};
 const HIST=[
@@ -596,7 +601,16 @@ $('qform').addEventListener('submit',e=>{
   $('out').textContent=draft;
   $('gmailgo').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CO.mail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(draft)}`;
   $('mailgo').href=`mailto:${CO.mail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(draft)}`;
-  $('done').classList.add('show');
+  const fallback=msg=>{$('donemsg').textContent=msg;$('done').classList.add('show')};
+  if(!FORMSPREE_ID){fallback('아래 내용을 메일로 보내주시면 접수됩니다.');return}
+  const btn=$('fsend');btn.disabled=true;btn.textContent='보내는 중…';
+  fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify({_subject:subj,성함:$('f-name').value,소속:$('f-org').value,연락처:$('f-tel').value,email:$('f-mail').value,문의분야:$('f-type').value,문의내용:$('f-msg').value,_gotcha:$('f-hp').value})})
+  .then(r=>{if(!r.ok)throw 0;
+    $('sent').textContent='문의가 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.';$('sent').classList.add('show');$('done').classList.remove('show');
+    ['f-name','f-org','f-tel','f-mail','f-msg'].forEach(k=>$(k).value='');$('f-agree').checked=false;try{localStorage.removeItem('oz-draft')}catch(e){}})
+  .catch(()=>fallback('자동 접수에 실패했습니다. 아래 버튼으로 메일을 보내주세요.'))
+  .finally(()=>{btn.disabled=false;btn.textContent='문의 보내기'});
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(draft);$('copy').textContent='복사됨'}catch(e){$('copy').textContent='복사 실패 – 직접 선택해 복사하세요'}});
 
