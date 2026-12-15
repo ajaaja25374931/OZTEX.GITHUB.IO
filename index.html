@@ -417,7 +417,8 @@ footer .btn{background:transparent;color:#fff;border-color:#5c6f99}
         <div id="done" aria-live="polite">
           <b>아래 내용을 메일로 보내주시면 접수됩니다.</b>
           <pre id="out"></pre>
-          <div class="dacts"><a class="btn pri" id="mailgo" href="#">메일 앱으로 보내기</a><button type="button" id="copy">내용 복사</button></div>
+          <div class="dacts"><a class="btn pri" id="gmailgo" href="#" target="_blank" rel="noopener">Gmail로 보내기</a><a class="btn" id="mailgo" href="#">기본 메일 앱으로 보내기</a><button type="button" id="copy">내용 복사</button></div>
+          <p class="note" style="margin:0">다른 메일(네이버·다음 등)을 쓰시면 "내용 복사" 후 받는 사람에 5ztextowearable@gmail.com 을 넣어 보내주세요.</p>
         </div>
       </form>
     </div>
@@ -593,6 +594,7 @@ $('qform').addEventListener('submit',e=>{
   const subj=`[문의] ${$('f-type').value} - ${$('f-org').value||$('f-name').value}`;
   draft=`${subj}\n\n성함: ${$('f-name').value}\n소속: ${$('f-org').value||'-'}\n연락처: ${$('f-tel').value}\n이메일: ${$('f-mail').value||'-'}\n문의 분야: ${$('f-type').value}\n\n문의 내용:\n${$('f-msg').value}`;
   $('out').textContent=draft;
+  $('gmailgo').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CO.mail)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(draft)}`;
   $('mailgo').href=`mailto:${CO.mail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(draft)}`;
   $('done').classList.add('show');
 });
