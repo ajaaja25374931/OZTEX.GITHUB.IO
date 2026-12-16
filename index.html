@@ -158,6 +158,9 @@ dialog::backdrop{background:rgba(8,14,30,.65)}
 .warn{background:light-dark(#fdecea,#3a1916);border-radius:10px;padding:14px 16px;font-size:15px}
 .warn b{color:var(--red)}
 .warn ul{margin:6px 0 0;padding-left:20px}
+.wbstep{display:flex;flex-wrap:wrap;gap:8px}
+.wbstep span{background:var(--alt);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.wbstep b{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
 .dacts{display:flex;gap:10px;flex-wrap:wrap}
 
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -278,7 +281,7 @@ footer .btn{background:transparent;color:#fff;border-color:#5c6f99}
     <div class="facts">
       <div><b>2021</b><span>개업 · 대구</span></div>
       <div><b>여성기업</b><span>확인 2024.04 – 2027.04</span></div>
-      <div><b>5<em>개</em></b><span>제품군</span></div>
+      <div><b>7<em>종</em></b><span>제품·시제품</span></div>
       <div><b>원스톱</b><span>기획 · 시제품 · 소량 양산</span></div>
     </div>
   </div>
@@ -449,7 +452,7 @@ const CO={name:'오즈텍스',ceo:'김윤영',tel:'010-8895-2537',mail:'5ztextow
   addr:'대구광역시 북구 연경지묘로 2, 1동 4층 405-n164호 (연경동, 태왕아너스스퀘어)'};
 const HIST=[
   ['2026.11','사업장 이전 (대구광역시 북구 연경동)'],
-  ['2026','Well Bedding(침장) 글로컬 사업 수행 (대구경북섬유직물공업협동조합)'],
+  ['2026.05','Well Bedding(침장) 글로컬 사업 — 온열 가중 스마트 침구 시제품 2종 제작 (대구경북섬유직물공업협동조합)'],
   ['2026.03','써모-어댑티브 가중 침구 일본 시장 진출 전략 수립'],
   ['2025.09','BFO(혈류 최적화) 재활 트레이닝 제품 공급, 제품소개서 발간'],
   ['2025','센서커버용 데이터글로브 장갑 제작·납품 (한국기계연구원)'],
@@ -479,8 +482,15 @@ const TECH=[
   d:'기획부터 시제품 제작, 소량 양산까지 전 과정을 직접 수행합니다. 환자별 측정 부위를 조정할 수 있는 가변형 디자인과 현장 피드백 반영이 강점입니다.',
   p:['<b>현장 커스터마이징</b> 물리치료사·작업치료사 피드백을 반영한 신속한 시제품 수정','<b>전문 교육</b> 도입 시 착용법과 데이터 해석 교육 제공','<b>원스톱 서비스</b> 기획 → 시제품 → 소량 양산 자체 대응']}
 ];
-const CATS=['전체','재활 웨어러블','재활 트레이닝','수면·침구','산업 안전'];
+const CATS=['전체','수면·침구','재활 웨어러블','재활 트레이닝','산업 안전'];
+const WBSTEP=['재단','세로 채널 봉제','행별 비드 충전 (포켓별 계량)','가로 봉제 밀폐·되박음','가장자리 마감','검수·계량'];
 const PROD=[
+ {n:'온열 가중 스마트 침구 A형 (PET 100%)',c:'수면·침구',s:'5cm 격자 · 3.2kg · 아이보리 — 아동·소형 사이즈',img:'wb-a.jpg',ct:1,full:'wb-a.jpg',wb:1,
+  d:'Well Bedding(침장) 글로컬 사업으로 제작한 인체밀착형 온열 가중(Weighted) 침구 시제품입니다. 5cm 정방 격자 포켓마다 비드를 계량 충전해 하중이 한쪽으로 쏠리지 않고 몸에 고르게 밀착됩니다. 일본 시장을 목표로 개발했습니다.',
+  sp:[['샘플 번호','OZT-WB-S01 (2026.05 제작)'],['완성 치수','122 × 183cm'],['총중량','3.2kg (허용 ±100g), 면적당 약 1,433g/㎡'],['격자 구조','5 × 5cm 격자, 약 864포켓 · 비드 충전형'],['겉감','POLY 100% 평직 (112×72, 58", 110g/yd)'],['색상','아이보리, 동일 계열 바인딩 마감'],['적정 사용자','체중 약 32kg 기준 (체중의 10% 원칙) — 아동·소형 사이즈']]},
+ {n:'온열 가중 스마트 침구 B형 (Cotton 100%)',c:'수면·침구',s:'12cm 격자 · 5.4kg · 그레이 — 성인용',img:'wb-b.jpg',ct:1,full:'wb-b.jpg',wb:1,
+  d:'Well Bedding(침장) 글로컬 사업으로 제작한 성인용 온열 가중 침구입니다. 약 12cm 격자 포켓에 유리구슬 비드를 충전하고, 겉감은 피부에 닿는 촉감이 좋은 면 100% 능직(트윌)을 적용합니다. 광폭 원단을 써서 이음 없이 봉제합니다.',
+  sp:[['샘플 번호','OZT-WB-S02'],['완성 치수','152 × 200cm'],['총중량','5.4kg (허용 ±150g), 면적당 약 1,776g/㎡'],['격자 구조','약 12 × 12cm 격자, 약 221포켓 · 비드 충전형'],['겉감','COTTON 100% 1/2 TWILL (30\'S/1, 130×76, 232g/yd), 사전수축 가공'],['색상','그레이 (짙은 청회색 톤)'],['적정 사용자','체중 약 54kg 기준 (50~60kg 구간)'],['참고','시제품은 POLY 겉감으로 제작, 면 100% 겉감 적용안으로 사양 확정']]},
  {n:'손 동작 감지용 커프',c:'재활 웨어러블',s:'전완근 압력 변화 측정 시스템',ic:'cuff',
   d:'전완부에 착용해 근육이 수축할 때의 압력 변화를 측정합니다. 환자별 근육 포인트에 맞춰 센서 위치를 조정할 수 있습니다.',
   sp:[['센서','에어셀(Air-cell) 2개, 근육 수축 시 압력 변화 감지'],['위치 조정','환자별 근육 포인트에 맞춰 센서 위치 미세 조정'],['세탁','센서 분리 후 커프 세탁 가능'],['적용 분야','상지 재활 평가, 작업치료 동작 분석']]},
@@ -573,8 +583,8 @@ const KA=`<h4>처음 6주 적응 계획</h4><div class="weeks">${[1,2,3,4,5,6].m
 const dlg=document.createElement('dialog');document.body.appendChild(dlg);
 $('pgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const p=PROD[+b.dataset.i];
   dlg.innerHTML=`<div class="dh"><div><span class="lab" style="margin:0">${p.c}</span><h3 style="font-size:24px">${p.n}</h3></div><button type="button" id="dx">닫기</button></div>
-  <div class="db">${p.full?`<img src="${p.full}" alt="기존 중력 블랭킷과 사용자 맞춤형 가중 보온 블랭킷 비교 이미지">`:''}<p>${p.d}</p>
-  <table class="specs"><tbody>${p.sp.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>${p.kaatsu?KA:''}
+  <div class="db">${p.full?`<img src="${p.full}" alt="${p.n} 사진">`:''}<p>${p.d}</p>
+  <table class="specs"><tbody>${p.sp.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>${p.kaatsu?KA:''}${p.wb?`<h4>제작 공정</h4><div class="wbstep">${WBSTEP.map((t,i)=>`<span><b>${i+1}</b>${t}</span>`).join('')}</div><h4>품질 기준</h4><ul style="margin:0;padding-left:20px"><li>격자 간격 편차 관리, 포켓 간 비드 쏠림 없음</li><li>뒤집기·털기 시험으로 비드 유출 없음 확인</li><li>총중량·치수 전자저울·줄자 계측, 세탁 전후 치수 변화 기록</li></ul>`:''}
   <div class="dacts"><button type="button" class="btn pri" id="dq">이 제품 문의하기</button></div></div>`;
   dlg.showModal();
   $('dx').onclick=()=>dlg.close();
